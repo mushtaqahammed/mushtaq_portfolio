@@ -536,6 +536,27 @@ section[id] {
   margin-bottom: 0;
 }
 
+.about-aside .section-heading {
+  margin-bottom: 32px;
+}
+
+.about-profile {
+  margin: 0;
+  max-width: 420px;
+}
+
+.about-profile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+}
+
 .about-body p + p {
   margin-top: 16px;
 }
@@ -1269,6 +1290,11 @@ section[id] {
 
   .hero-visual {
     max-width: 620px;
+  }
+
+  .about-profile {
+    margin-inline: auto;
+    max-width: 380px;
   }
 
   .section {
