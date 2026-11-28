@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import About from './components/About.jsx';
@@ -9,60 +9,31 @@ import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App() {
+  const [activeSection, setActiveSection] = useState('home');
+
   useEffect(() => {
-    const revealItems = document.querySelectorAll('.reveal');
+    const sections = document.querySelectorAll('main section[id]');
+    if (!('IntersectionObserver' in window) || sections.length === 0) return undefined;
 
-    if (!('IntersectionObserver' in window)) {
-      revealItems.forEach((item) => item.classList.add('is-visible'));
-      return undefined;
-    }
-
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
     );
-    revealItems.forEach((item) => revealObserver.observe(item));
+    sections.forEach((section) => observer.observe(section));
 
-    const nav = document.getElementById('primary-nav');
-    const sectionLinks = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')) : [];
-    const sections = document.querySelectorAll('main section[id]');
-    let sectionObserver;
-
-    if (sectionLinks.length > 0) {
-      sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            sectionLinks.forEach((link) => {
-              link.classList.toggle(
-                'is-active',
-                link.getAttribute('href') === '#' + entry.target.id
-              );
-            });
-          });
-        },
-        { rootMargin: '-45% 0px -50% 0px', threshold: 0 }
-      );
-      sections.forEach((section) => sectionObserver.observe(section));
-    }
-
-    return () => {
-      revealObserver.disconnect();
-      if (sectionObserver) sectionObserver.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      <a className="skip-link" href="#home">Skip to content</a>
-      <Header />
+      <a className="absolute -left-[9999px] top-2 z-[1000] rounded-lg bg-ink px-4 py-2.5 text-white focus:left-4" href="#home">
+        Skip to content
+      </a>
+      <Header activeSection={activeSection} />
       <main>
         <Hero />
         <About />
