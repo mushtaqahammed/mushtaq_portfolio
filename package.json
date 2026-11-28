@@ -1,0 +1,12 @@
+{
+  "name": "mushtaq-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static developer portfolio for Mushtaq Ahammed — Junior Frontend Developer and CSE student",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
