@@ -86,12 +86,11 @@
       if (!form.reportValidity()) return;
 
       var data = new FormData(form);
-      var name = String(data.get('name') || '').trim();
       var email = String(data.get('email') || '').trim();
       var message = String(data.get('message') || '').trim();
 
-      var subject = 'Portfolio enquiry from ' + (name || 'a visitor');
-      var body = message + '\n\n— ' + name + (email ? ' (' + email + ')' : '');
+      var subject = 'Portfolio enquiry';
+      var body = message + '\n\nFrom: ' + email;
 
       window.location.href =
         'mailto:mushtaqahammed4920@gmail.com?subject=' +
