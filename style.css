@@ -482,6 +482,11 @@ section[id] {
   padding: 112px 0;
 }
 
+/* About is intentionally tighter than the other sections */
+#about.section {
+  padding: 88px 0;
+}
+
 .section-alt {
   background: var(--bg-alt);
 }
@@ -536,12 +541,12 @@ section[id] {
 }
 
 .about-aside .section-heading {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 .about-profile {
   margin: 0;
-  max-width: 420px;
+  max-width: 380px;
 }
 
 .about-profile img {
@@ -557,7 +562,7 @@ section[id] {
 }
 
 .about-body p + p {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .about-body p {
@@ -568,8 +573,8 @@ section[id] {
 .fact-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 30px;
+  gap: 12px;
+  margin-top: 24px;
 }
 
 .fact {
@@ -577,7 +582,7 @@ section[id] {
   border-left: 3px solid var(--accent);
   background: var(--surface);
   border-radius: 10px;
-  padding: 15px 18px;
+  padding: 13px 16px;
 }
 
 .fact-label {

@@ -2,11 +2,21 @@
   "name": "mushtaq-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Static developer portfolio for Mushtaq Ahammed — Junior Frontend Developer and CSE student",
+  "description": "React portfolio for Mushtaq Ahammed — Junior Frontend Developer and CSE student",
   "scripts": {
-    "build": "node scripts/build.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "engines": {
     "node": ">=18"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.0"
   }
 }
